@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,css,scss,md,json,yml,yaml}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,css,scss,md,json,yml,yaml}\" --ignore-path .gitignore"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -14,13 +16,32 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "eslint-config-next@16.5.0": {
+      "eslint-plugin-import@2.32.0": {
+        "eslint": "$eslint"
+      },
+      "eslint-plugin-jsx-a11y@6.10.2": {
+        "eslint": "$eslint"
+      },
+      "eslint-plugin-react@7.37.5": {
+        "eslint": "$eslint"
+      }
+    }
   }
 }
